@@ -1,0 +1,918 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>কিছু না বলা কথা ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Atma:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:linear-gradient(135deg,#211526,#493044,#241c35);
+ color:white;
+ font-family:'Atma',cursive;
+ overflow-x:hidden;
+}
+
+button{font-family:inherit;cursor:pointer}
+
+/* Background effects */
+
+#petals{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:100;
+}
+
+.petal{
+ position:absolute;
+ top:-35px;
+ animation:fall linear forwards;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(650deg);opacity:0}
+}
+
+/* Main layout */
+
+.wrapper{
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px 14px;
+}
+
+.card{
+ width:100%;
+ max-width:410px;
+ min-height:430px;
+ padding:27px 23px;
+ border-radius:25px;
+ background:rgba(255,255,255,.09);
+ border:1px solid rgba(255,255,255,.2);
+ box-shadow:0 15px 50px #0006;
+ text-align:center;
+ backdrop-filter:blur(12px);
+ animation:appear .7s ease;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.heart{
+ font-size:38px;
+ animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+ 50%{transform:scale(1.2)}
+}
+
+.page-title{
+ color:#ffd5e3;
+ font-size:26px;
+ margin:10px 0 18px;
+}
+
+.page-text{
+ font-size:19px;
+ line-height:2.05;
+ text-align:left;
+ white-space:pre-line;
+ overflow-wrap:break-word;
+ color:#fff4f7;
+ min-height:160px;
+}
+
+.question{
+ margin-top:20px;
+ padding:14px;
+ border-radius:15px;
+ background:#ffffff18;
+ color:#ffe0eb;
+ font-size:19px;
+ line-height:1.9;
+}
+
+.buttons{
+ display:flex;
+ justify-content:center;
+ gap:18px;
+ margin-top:25px;
+ min-height:48px;
+ position:relative;
+}
+
+.choice{
+ border:0;
+ border-radius:30px;
+ padding:10px 30px;
+ font-size:18px;
+ font-weight:600;
+ box-shadow:0 5px 15px #0003;
+}
+
+.yes{background:#ff7ca6;color:white}
+.no{background:#f1e9ee;color:#574253}
+
+.progress{
+ margin-top:20px;
+ color:#e9cbd8;
+ font-size:15px;
+}
+
+/* Envelope intro */
+
+.intro{
+ position:fixed;
+ inset:0;
+ z-index:50;
+ background:linear-gradient(135deg,#211b2d,#493044);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ padding:20px;
+ text-align:center;
+}
+
+.intro h2{
+ font-size:27px;
+ color:#ffe0eb;
+ margin-bottom:30px;
+}
+
+.envelope{
+ width:270px;
+ height:175px;
+ position:relative;
+ cursor:pointer;
+ perspective:800px;
+}
+
+.env-body{
+ position:absolute;
+ inset:0;
+ background:#d99aa9;
+ border-radius:8px;
+ overflow:hidden;
+ box-shadow:0 15px 35px #0006;
+}
+
+.env-body:before,
+.env-body:after{
+ content:"";
+ position:absolute;
+ bottom:0;
+ width:0;
+ height:0;
+ border-style:solid;
+}
+
+.env-body:before{
+ left:0;
+ border-width:88px 135px 0;
+ border-color:transparent #eab4bf transparent;
+}
+
+.env-body:after{
+ right:0;
+ border-width:0 135px 88px;
+ border-color:transparent transparent #c97e94;
+}
+
+.env-flap{
+ position:absolute;
+ top:0;
+ left:0;
+ width:0;
+ height:0;
+ border-left:135px solid transparent;
+ border-right:135px solid transparent;
+ border-top:105px solid #f0bdc8;
+ transform-origin:top;
+ transition:transform .8s;
+ z-index:4;
+}
+
+.seal{
+ position:absolute;
+ z-index:5;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-10%);
+ background:#a74463;
+ border-radius:50%;
+ width:42px;
+ height:42px;
+ display:grid;
+ place-items:center;
+ font-size:21px;
+}
+
+.envelope.open .env-flap{
+ transform:rotateX(180deg);
+}
+
+.intro-note{
+ color:#f9dce7;
+ margin-top:25px;
+ font-size:18px;
+}
+
+/* Second envelope */
+
+#secondLetter{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:60;
+ background:linear-gradient(135deg,#211b2d,#493044);
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ padding:20px;
+ text-align:center;
+}
+
+#secondLetter h2{
+ color:#ffe1eb;
+ font-size:26px;
+ margin-bottom:28px;
+}
+
+.second-envelope{
+ width:290px;
+ height:190px;
+ position:relative;
+ cursor:pointer;
+ perspective:900px;
+ margin:10px auto;
+ flex-shrink:0;
+}
+
+.second-envelope .env-body{background:#d9a1a0}
+.second-envelope .env-body:before{border-color:transparent #efc2b6 transparent}
+.second-envelope .env-body:after{border-color:transparent transparent #c98787}
+.second-envelope .env-flap{border-top-color:#f4c8bd}
+.second-envelope.open .env-flap{transform:rotateX(180deg)}
+.second-envelope .seal{background:#9b4657}
+
+/* Letter paper */
+
+#letterView{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:80;
+ background:#140e19f5;
+ padding:16px 12px;
+ overflow-y:auto;
+ align-items:flex-start;
+ justify-content:center;
+}
+
+.paper{
+ position:relative;
+ width:100%;
+ max-width:440px;
+ min-height:550px;
+ margin:10px auto 25px;
+ padding:34px 27px 38px 35px;
+ color:#49352d;
+ background:
+ linear-gradient(90deg,transparent 0,transparent 27px,rgba(196,110,110,.24) 28px,transparent 29px),
+ repeating-linear-gradient(to bottom,#fff9e9 0px,#fff9e9 31px,#e8d9c3 32px,#fff9e9 33px);
+ border-radius:4px;
+ box-shadow:0 15px 45px #0009;
+ transform:translateY(50px) scale(.92);
+ opacity:0;
+ transition:all 1s cubic-bezier(.2,.8,.2,1);
+}
+
+.paper.show{
+ transform:translateY(0) scale(1);
+ opacity:1;
+}
+
+.paper:before{
+ content:"";
+ position:absolute;
+ top:0;
+ left:0;
+ right:0;
+ height:8px;
+ background:linear-gradient(90deg,#d7b69b,#f5e4ca,#d7b69b);
+}
+
+.paper-content{
+ position:relative;
+ z-index:1;
+ font-family:'Atma',cursive;
+ font-size:19px;
+ line-height:2;
+ overflow-wrap:break-word;
+ white-space:normal;
+}
+
+.paper-date{
+ text-align:right;
+ font-family:'Caveat',cursive;
+ font-size:23px;
+ color:#98745e;
+ margin-bottom:20px;
+}
+
+.paper-greeting{
+ font-size:27px;
+ font-weight:600;
+ color:#9b4d5e;
+ margin-bottom:10px;
+}
+
+.paper-content p{margin:0 0 16px}
+
+.paper-sign{
+ text-align:right;
+ margin-top:25px;
+ font-family:'Caveat',cursive;
+ font-size:27px;
+ line-height:1.5;
+ color:#9b4d5e;
+}
+
+.close-letter{
+ display:block;
+ margin:0 auto 25px;
+ padding:10px 25px;
+ border:0;
+ border-radius:30px;
+ background:#e9a5b5;
+ color:#492d3b;
+ font-size:17px;
+}
+
+/* No response */
+
+#goodbye{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:90;
+ background:linear-gradient(135deg,#211526,#503044,#241c35);
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+ text-align:center;
+}
+
+.goodbye-card{
+ width:100%;
+ max-width:400px;
+ padding:30px 23px;
+ border-radius:25px;
+ background:#ffffff12;
+ border:1px solid #ffffff30;
+ box-shadow:0 15px 45px #0005;
+ animation:appear .8s ease;
+}
+
+.goodbye-heading{
+ font-size:27px;
+ color:#ffd5e3;
+ margin-bottom:20px;
+}
+
+.goodbye-text{
+ font-size:21px;
+ line-height:2.1;
+ color:#fff1f5;
+ text-align:center;
+}
+
+.bye-btn{
+ margin-top:28px;
+ padding:11px 45px;
+ border:0;
+ border-radius:30px;
+ background:#e9a5b5;
+ color:#492d3b;
+ font-size:20px;
+ font-weight:600;
+ box-shadow:0 5px 20px #0004;
+}
+
+/* Final rose scene */
+
+#roseScene{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:95;
+ background:radial-gradient(ellipse at center,#543043,#211526 75%);
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ text-align:center;
+ padding:20px;
+ overflow:hidden;
+}
+
+.rose{
+ font-size:30px;
+ transform:scale(.1);
+ opacity:0;
+ animation:roseBloom 2.5s cubic-bezier(.2,.8,.2,1) forwards;
+ filter:drop-shadow(0 0 20px #ff557b);
+}
+
+@keyframes roseBloom{
+ 0%{transform:scale(.1) rotate(-25deg);opacity:0}
+ 60%{transform:scale(1.3) rotate(8deg);opacity:1}
+ 100%{transform:scale(1) rotate(0);opacity:1}
+}
+
+.rose-title{
+ margin-top:20px;
+ font-size:28px;
+ color:#ffe0eb;
+ opacity:0;
+ animation:appear 1.5s 1.8s forwards;
+}
+
+.rose-text{
+ font-size:20px;
+ color:#f9dce7;
+ margin-top:12px;
+ opacity:0;
+ animation:appear 1.5s 2.4s forwards;
+}
+
+/* I LOVE YOU fountain */
+
+#loveFountain{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:110;
+ pointer-events:none;
+ overflow:hidden;
+}
+
+.love-word{
+ position:absolute;
+ bottom:-50px;
+ font-family:'Caveat',cursive;
+ font-size:27px;
+ font-weight:700;
+ color:#ffb3cb;
+ text-shadow:0 0 12px #ff4f91;
+ white-space:nowrap;
+ animation:loveUp linear forwards;
+}
+
+@keyframes loveUp{
+ 0%{transform:translateY(0) scale(.5) rotate(-10deg);opacity:0}
+ 15%{opacity:1}
+ 100%{transform:translateY(-115vh) translateX(var(--drift)) scale(1.3) rotate(15deg);opacity:0}
+}
+
+.love-center{
+ position:fixed;
+ inset:0;
+ display:none;
+ justify-content:center;
+ align-items:center;
+ z-index:105;
+ pointer-events:none;
+}
+
+.love-center h1{
+ color:#ffb5ce;
+ font-family:'Caveat',cursive;
+ font-size:clamp(45px,12vw,75px);
+ text-shadow:0 0 30px #ff4f91;
+ animation:heartbeat 1s infinite;
+}
+
+/* Responsive */
+
+@media(max-width:380px){
+ .card{padding:23px 18px}
+ .page-text{font-size:17px}
+ .paper{padding:30px 20px 32px 30px}
+ .paper-content{font-size:17px}
+ .goodbye-text{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="petals"></div>
+<div id="loveFountain"></div>
+
+<!-- Opening envelope -->
+
+<div class="intro" id="intro">
+ <h2>তোমার জন্য কিছু কথা আছে... ❤️</h2>
+
+ <div class="envelope" id="firstEnvelope" onclick="openFirstEnvelope()">
+  <div class="env-body"></div>
+  <div class="env-flap"></div>
+  <div class="seal">❤️</div>
+ </div>
+
+ <div class="intro-note">চিঠিটা খুলতে এখানে ট্যাপ করো</div>
+</div>
+
+<!-- Main pages -->
+
+<div class="wrapper">
+ <div class="card" id="mainCard" style="display:none">
+  <div class="heart">💗</div>
+  <h2 class="page-title" id="pageTitle"></h2>
+  <div class="page-text" id="pageText"></div>
+  <div class="question" id="question"></div>
+
+  <div class="buttons">
+   <button class="choice yes" onclick="yesClick()">Yes ❤️</button>
+   <button class="choice no" onclick="noClick()">No 🙈</button>
+  </div>
+
+  <div class="progress" id="progress"></div>
+ </div>
+</div>
+
+<!-- Second envelope -->
+
+<div id="secondLetter">
+ <h2>তোমার জন্য আরও একটি চিঠি... 💌</h2>
+
+ <div class="second-envelope" id="secondEnvelope" onclick="openSecondEnvelope()">
+  <div class="env-body"></div>
+  <div class="env-flap"></div>
+  <div class="seal">💌</div>
+ </div>
+
+ <div class="intro-note">ভেতরের চিঠিটা পড়তে খামটিতে ট্যাপ করো</div>
+</div>
+
+<!-- Letter paper -->
+
+<div id="letterView">
+ <div>
+  <div class="paper" id="paper">
+   <div class="paper-date">শুধু তোমার জন্য... ❤️</div>
+
+   <div class="paper-content">
+    <div class="paper-greeting">প্রিয় তুমি,</div>
+
+    <p>জানি না, এই চিঠিটা পড়ার সময় তোমার মুখে কেমন অনুভূতি থাকবে। হয়তো একটু অবাক হবে, হয়তো মুচকি হাসবে। তবে প্রতিটি কথা খুব যত্ন করে লিখেছি।</p>
+
+    <p>তোমাকে আমার ভালো লাগার কারণ শুধু একটা নয়। তোমার ব্যবহার, তোমার কথা বলার ধরন, তোমার সরলতা আর ছোট ছোট বিষয়গুলোতে তোমার অনুভূতি প্রকাশ করার ভঙ্গি—সবকিছু মিলিয়েই তুমি আমার কাছে আলাদা।</p>
+
+    <p>তোমার সঙ্গে কথা বলার ধরনটা আমার ভালো লাগে। কিছু মানুষের কথার মধ্যে এমন একটা আন্তরিকতা থাকে, যা আলাদা করে বোঝানো যায় না। তোমার মধ্যেও সেই সুন্দর ব্যাপারটা আছে।</p>
+
+    <p>আমি জানি, কাউকে ভালো লাগা আর তার জীবনে জায়গা পাওয়া এক বিষয় নয়। তাই তোমার ওপর আমার কোনো প্রত্যাশা বা চাপ নেই। তোমার অনুভূতি, তোমার সিদ্ধান্ত এবং তোমার ইচ্ছাকে আমি সম্মান করি।</p>
+
+    <p>শুধু চাই, যদি তোমার মনেও সামান্য ভালো লাগা থাকে, তাহলে আমরা একে অপরকে একটু ভালোভাবে জানার সুযোগ পাই। ধীরে ধীরে, কোনো তাড়াহুড়ো ছাড়াই।</p>
+
+    <p>আর যদি তোমার উত্তর আলাদা হয়, তবুও তোমার প্রতি আমার সম্মান একই থাকবে। কারণ কাউকে ভালো লাগার অর্থ তার সিদ্ধান্তকে সম্মান করাও।</p>
+
+    <p>শেষে শুধু এটুকুই বলব—তোমাকে ভালো লাগে। খুব সাধারণভাবে, খুব আন্তরিকভাবে। এই অনুভূতিটুকু তোমাকে জানাতে পেরেই আমার ভালো লাগছে।</p>
+
+    <div class="paper-sign">
+     ইতি,<br>
+     একজন নীরব অনুভূতির মানুষ ❤️
+    </div>
+   </div>
+  </div>
+
+  <button class="close-letter" onclick="closeLetter()">চিঠি বন্ধ করো</button>
+ </div>
+</div>
+
+<!-- No response page -->
+
+<div id="goodbye">
+ <div class="goodbye-card">
+
+  <div class="heart">💗</div>
+
+  <div class="goodbye-heading">
+   তোমার জন্য কিছু শুভকামনা...
+  </div>
+
+  <div class="goodbye-text">
+   তোমার সিদ্ধান্তকে আমি আন্তরিকভাবে সম্মান করি। মন থেকে দোয়া করি, জীবনে অনেক বড় হও, সফল হও, তোমার প্রতিটি স্বপ্ন পূরণ হোক। আল্লাহ তোমার চলার পথ সহজ করে দিন এবং সবসময় ভালো রাখুন। তোমার জীবনের প্রতিটি অধ্যায় সুন্দর হোক। ❤️
+  </div>
+
+  <button class="bye-btn" onclick="showRose()">
+   Bye 👋
+  </button>
+
+ </div>
+</div>
+
+<!-- Final rose -->
+
+<div id="roseScene">
+ <div class="rose">🌹</div>
+
+ <div class="rose-title">
+  ভালো থেকো, সবসময়... ❤️
+ </div>
+
+ <div class="rose-text">
+  তোমার জন্য রইল একরাশ শুভকামনা।
+ </div>
+</div>
+
+<!-- Love center message -->
+
+<div class="love-center" id="loveCenter">
+ <h1>You Made My Day! ❤️</h1>
+</div>
+
+<script>
+
+/* Page contents */
+
+const pages = [
+
+{
+ title:"Page 1 — কিছু না বলা কথা",
+ text:`জানো, কিছু কথা কখনো কাউকে বলা হয়ে ওঠে না। মনের মধ্যেই থেকে যায়। কাউকে কিছু না জানিয়েও তাকে ভালো লাগতে পারে, তার ছোট ছোট বিষয়গুলো ভালো লাগতে পারে। হয়তো এমন অনুভূতির কোনো নাম নেই, তবুও অনুভূতিটা সত্যি।`,
+ question:"তোমার কি মনে হয়, কাউকে না জানিয়েও কাউকে খুব পছন্দ করা যায়?"
+},
+
+{
+ title:"Page 2 — তোমার ব্যবহার",
+ text:`তোমার একটা বিষয় আমার খুব ভালো লাগে, সেটা হলো তোমার ব্যবহার। জানি না তুমি নিজে কখনো খেয়াল করেছ কি না, কিন্তু একজন মানুষের সুন্দর ব্যবহার অন্য একজনের মনে কতটা প্রভাব ফেলতে পারে, সেটা হয়তো তুমি জানো না।
+
+সবাইকে ভালো লাগার মতো কিছু গুণ সবার মধ্যে থাকে না। তোমার মধ্যে আছে বলেই হয়তো তুমি আমার কাছে আলাদা।`,
+ question:"কখনো কি ভেবেছ, তোমার সামান্য একটা ভালো আচরণ কারও মনে থেকে যেতে পারে?"
+},
+
+{
+ title:"Page 3 — তোমার কথা",
+ text:`কিছু মানুষের কথা বলার ধরনে একটা আলাদা আন্তরিকতা থাকে। তাদের কথাগুলো খুব সাধারণ হলেও মনে দাগ কেটে যায়। তোমার কথার ধরনটাও আমার কাছে তেমনই সুন্দর।
+
+হয়তো তুমি বুঝবে না, কিন্তু তোমার এই ছোট্ট গুণটাও কারও ভালো লাগার কারণ হতে পারে।`,
+ question:"তুমি কি বিশ্বাস করো, মানুষের কথার মধ্যেও একটা আলাদা মায়া থাকে?"
+},
+
+{
+ title:"Page 4 — তোমার মন",
+ text:`আমি সবসময় মনে করি, একজন মানুষের সবচেয়ে সুন্দর পরিচয় তার মন। যে মানুষ অন্যের অনুভূতি বুঝতে পারে, কাউকে কষ্ট দিতে চায় না, ছোট ছোট বিষয়েও আবেগ খুঁজে পায়, সে সত্যিই অনেক সুন্দর মনের মানুষ।
+
+তোমার এই দিকগুলোই আমার ভালো লাগে। হয়তো এই কথাগুলো তোমাকে আগে কেউ বলেনি।`,
+ question:"তোমার কি মনে হয়, মনের সৌন্দর্য চেহারার সৌন্দর্যের চেয়েও বেশি দিন মনে থাকে?"
+},
+
+{
+ title:"Page 5 — একটা নীরব অনুভূতি",
+ text:`কখনো কখনো কাউকে ভালো লাগার পরেও কিছু বলা যায় না। মনে হয়, যদি ভুল বোঝে? যদি দূরে সরে যায়? যদি এই ছোট্ট ভালো লাগাটুকুও হারিয়ে যায়?
+
+তাই কিছু অনুভূতি চুপচাপ নিজের মধ্যেই রেখে দিতে হয়।
+
+কিন্তু সব অনুভূতি চিরকাল লুকিয়ে রাখাও সম্ভব হয় না।`,
+ question:"তোমার কি মনে হয়, মনের সত্যি কথাগুলো একদিন বলে দেওয়া উচিত?"
+},
+
+{
+ title:"Page 6 — ভয় হয়...",
+ text:`সত্যি বলতে, এই কথাগুলো তোমাকে বলার সাহস আমার অনেক দিন ধরেই হচ্ছিল না। কারণ তোমার কাছে আমি কতটা গুরুত্বপূর্ণ, সেটা জানি না। তোমার মনে আমার জন্য কোনো জায়গা আছে কি না, সেটাও জানি না।
+
+তবুও একটা কথা বলতে চাই, তোমাকে আমার সত্যিই খুব ভালো লাগে।`,
+ question:"তুমি কি কখনো কাউকে নিজের মনের কথা বলতে ভয় পেয়েছ?"
+},
+
+{
+ title:"Page 7 — এবার শেষ প্রশ্ন... 🥺",
+ text:`আমি তোমার কাছে কোনো প্রতিশ্রুতি চাইতে আসিনি। শুধু একটা ছোট্ট সুযোগ চাই।
+
+আমি তোমাকে তোমার মতো করেই জানতে চাই। তোমার ভালো লাগা, খারাপ লাগা, রাগ, অভিমান, হাসি আর মন খারাপের দিনগুলোও।
+
+হয়তো আমাদের গল্পটা খুব সুন্দর হতে পারে। আবার হয়তো এখানেই শেষ হয়ে যাবে। কিন্তু অন্তত আমার মনের কথাটা তোমাকে জানানো থাকবে।`,
+ question:"তুমি কি আমাকে তোমার জীবনে একজন বিশেষ মানুষ হওয়ার সুযোগ দেবে?"
+}
+
+];
+
+let currentPage=0;
+let typingTimer=null;
+let petalTimer=null;
+let loveTimer=null;
+
+/* First envelope */
+
+function openFirstEnvelope(){
+
+ const env=document.getElementById("firstEnvelope");
+ env.classList.add("open");
+
+ setTimeout(()=>{
+  document.getElementById("intro").style.display="none";
+  document.getElementById("mainCard").style.display="block";
+  showPage();
+ },900);
+
+}
+
+/* Show pages */
+
+function showPage(){
+
+ clearInterval(typingTimer);
+
+ const p=pages[currentPage];
+
+ document.getElementById("pageTitle").textContent=p.title;
+ document.getElementById("pageText").textContent="";
+ document.getElementById("question").textContent=p.question;
+
+ document.getElementById("progress").textContent=
+ `পৃষ্ঠা ${currentPage+1} / ${pages.length}`;
+
+ const text=p.text;
+ let i=0;
+
+ typingTimer=setInterval(()=>{
+
+  document.getElementById("pageText").textContent+=text.charAt(i);
+  i++;
+
+  if(i>=text.length){
+   clearInterval(typingTimer);
+  }
+
+ },25);
+
+}
+
+/* Yes button */
+
+function yesClick(){
+
+ if(currentPage<pages.length-1){
+
+  currentPage++;
+  showPage();
+
+ }else{
+
+  document.getElementById("mainCard").style.display="none";
+  startLoveFountain();
+
+ }
+
+}
+
+/* No button */
+
+function noClick(){
+
+ clearInterval(typingTimer);
+
+ document.getElementById("mainCard").style.display="none";
+ document.getElementById("goodbye").style.display="flex";
+
+}
+
+/* Bye button */
+
+function showRose(){
+
+ document.getElementById("goodbye").style.display="none";
+ document.getElementById("roseScene").style.display="flex";
+
+ createPetals();
+
+}
+
+/* Love fountain */
+
+function startLoveFountain(){
+
+ const fountain=document.getElementById("loveFountain");
+ fountain.style.display="block";
+
+ const center=document.getElementById("loveCenter");
+ center.style.display="flex";
+
+ let count=0;
+
+ loveTimer=setInterval(()=>{
+
+  for(let i=0;i<4;i++){
+
+   const word=document.createElement("div");
+   word.className="love-word";
+   word.textContent=["I LOVE YOU ❤️","I LOVE YOU 💗","I LOVE YOU 🌹","I LOVE YOU 💕"][Math.floor(Math.random()*4)];
+
+   word.style.left=Math.random()*85+"vw";
+   word.style.setProperty("--drift",(Math.random()*180-90)+"px");
+   word.style.animationDuration=(3+Math.random()*2)+"s";
+   word.style.fontSize=(20+Math.random()*18)+"px";
+
+   fountain.appendChild(word);
+
+   setTimeout(()=>word.remove(),5500);
+
+  }
+
+  count++;
+
+  if(count>=18){
+   clearInterval(loveTimer);
+
+   setTimeout(()=>{
+
+    fountain.style.display="none";
+    center.style.display="none";
+
+    document.getElementById("secondLetter").style.display="flex";
+
+   },3500);
+
+  }
+
+ },180);
+
+}
+
+/* Second envelope */
+
+function openSecondEnvelope(){
+
+ const env=document.getElementById("secondEnvelope");
+ env.classList.add("open");
+
+ setTimeout(()=>{
+
+  document.getElementById("secondLetter").style.display="none";
+
+  document.getElementById("letterView").style.display="flex";
+
+  setTimeout(()=>{
+   document.getElementById("paper").classList.add("show");
+  },100);
+
+ },850);
+
+}
+
+/* Close letter */
+
+function closeLetter(){
+
+ document.getElementById("letterView").style.display="none";
+ document.getElementById("paper").classList.remove("show");
+
+}
+
+/* Falling petals */
+
+function createPetals(){
+
+ const area=document.getElementById("petals");
+
+ if(petalTimer) return;
+
+ petalTimer=setInterval(()=>{
+
+  const petal=document.createElement("div");
+  petal.className="petal";
+
+  petal.textContent=["🌸","🌹","💗","💕","🌺"][Math.floor(Math.random()*5)];
+
+  petal.style.left=Math.random()*100+"vw";
+  petal.style.animationDuration=(4+Math.random()*4)+"s";
+  petal.style.fontSize=(15+Math.random()*20)+"px";
+
+  area.appendChild(petal);
+
+  setTimeout(()=>petal.remove(),8500);
+
+ },350);
+
+}
+
+</script>
+
+</body>
+</html>
